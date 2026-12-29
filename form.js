@@ -20,12 +20,11 @@
   form.onsubmit = e => {
     e.preventDefault();
     const f = new FormData(form);
-    // Eventos de conversión para Meta; "origen" distingue home, contacto y cada ficha
+    // Conversión para Meta: solo Lead (el form ya no abre WhatsApp, así que no es Contact); "origen" distingue home, contacto y cada ficha
     if(window.fbq) fbq('track', 'Lead', {
       content_name: f.get('origen'),
       content_category: f.get('producto') || 'Asesoramiento'
     });
-    if(window.fbq) fbq('track', 'Contact', {content_name: f.get('origen')});
     // Envía el lead a GHL (el CRM lo recibe y contacta); no frena el /gracias
     if(GHL_WEBHOOK){
       const ls = k => { try { return localStorage.getItem(k) || ''; } catch(_) { return ''; } };
