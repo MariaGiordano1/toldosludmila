@@ -247,7 +247,7 @@ def product_page(p):
       <div>
         <span class="label">Presupuesto sin cargo</span>
         <h2>Pedí presupuesto de {p['name'].lower()}</h2>
-        <p class="intro">Completá tus datos y se abre WhatsApp con el mensaje listo para enviar. Ahí podés sumar medidas y fotos del lugar.</p>
+        <p class="intro">Completá tus datos y te contactamos con la opción que conviene y el precio.</p>
       </div>
       <div class="form-card">
       {form('ficha-' + p['slug'], p['name'])}
@@ -337,7 +337,7 @@ def productos_page():
 {bottom('Hola Toldos Ludmila, quiero pedirles un presupuesto')}'''
 
 def gracias_page():
-  return f'''{head('¡Gracias por tu consulta! | Toldos Ludmila', 'Recibimos tu consulta. Te respondemos por WhatsApp.', '/gracias', '', '<meta name="robots" content="noindex">\n')}
+  return f'''{head('¡Gracias por tu consulta! | Toldos Ludmila', 'Recibimos tu consulta. En breve te contactamos.', '/gracias', '', '<meta name="robots" content="noindex">\n')}
 <script src="/pixel.js"></script>
 </head>
 <body>
@@ -346,8 +346,8 @@ def gracias_page():
 <main class="wrap" style="min-height:60vh;display:grid;place-content:center;text-align:center;gap:16px;padding:72px 0">
   <span class="label">Consulta enviada</span>
   <h1>¡Gracias por tu consulta!</h1>
-  <p class="intro" style="margin:0 auto;max-width:520px">Te respondemos por WhatsApp con la opción que conviene y el precio. Si no se abrió WhatsApp, escribinos directo.</p>
-  <p><a class="btn" href="https://wa.me/{WA}?text=Hola%20Toldos%20Ludmila%2C%20quiero%20pedirles%20un%20presupuesto" data-ubicacion="whatsapp_gracias" target="_blank" rel="noopener">Abrir WhatsApp</a> <a class="btn ghost" href="/">Volver al inicio</a></p>
+  <p class="intro" style="margin:0 auto;max-width:520px">Recibimos tus datos. En breve te contactamos con la opción que conviene y el precio.</p>
+  <p><a class="btn" href="/">Volver al inicio</a></p>
 </main>
 
 {bottom('Hola Toldos Ludmila, quiero pedirles un presupuesto')}'''

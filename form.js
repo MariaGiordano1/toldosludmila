@@ -26,10 +26,7 @@
       content_category: f.get('producto') || 'Asesoramiento'
     });
     if(window.fbq) fbq('track', 'Contact', {content_name: f.get('origen')});
-    const lines = ['Hola Toldos Ludmila, quiero pedirles un presupuesto.',
-      'Nombre: ' + f.get('nombre'), 'Teléfono: ' + f.get('telefono'), 'Zona: ' + f.get('zona'),
-      'Producto: ' + (f.get('producto') || 'Necesito asesoramiento')];
-    // Envía el lead a GHL sin frenar WhatsApp ni el /gracias
+    // Envía el lead a GHL (el CRM lo recibe y contacta); no frena el /gracias
     if(GHL_WEBHOOK){
       const ls = k => { try { return localStorage.getItem(k) || ''; } catch(_) { return ''; } };
       const nombre = String(f.get('nombre') || '').trim();
@@ -51,15 +48,10 @@
         fetch(GHL_WEBHOOK, {method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(data)}).catch(() => {});
       } catch(_) {}
     }
-    const url = 'https://wa.me/5491156096890?text=' + encodeURIComponent(lines.join('\n'));
-    window.open(url, '_blank');
-
     const nombre = String(f.get('nombre')).trim().split(' ')[0];
     thanks.innerHTML = '<h3>¡Gracias' + (nombre ? ', ' + nombre.replace(/[<>&"]/g, '') : '') + '!</h3>' +
-      '<p>Se abrió WhatsApp con tu consulta lista. Enviala y te respondemos con la opción que conviene y el precio.</p>' +
-      '<p><a class="btn" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a></p>' +
+      '<p>Recibimos tu consulta. En breve te contactamos con la opción que conviene y el precio.</p>' +
       '<button type="button" class="link">Hacer otra consulta</button>';
-    thanks.querySelector('a').href = url;
     thanks.querySelector('.link').onclick = () => history.back();
     card.classList.add('is-sent');
     form.reset();
